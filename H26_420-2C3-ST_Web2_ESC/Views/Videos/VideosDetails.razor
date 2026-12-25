@@ -1,0 +1,78 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models
+@using H26_420_2C3_ST_Web2_ESC.Views.AccessDenied
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public Video video { get; set; }
+    [Parameter] public DateTime now { get; set; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToiTuyau</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/form.css">
+</head>
+<body>
+    <LoginHeader />
+    @if (HttpContextAccessor.HttpContext.Session.GetInt32("user_id") == video.User.Id)
+    {
+        <main>
+            <div class="formMegaBox">
+                <form class="formBox" method="post" action="/videos/edit" enctype="multipart/form-data">
+                    
+                     <div class="inputBox">
+                        <label for="title">Titre</label>
+                        <input class="inputFormText" type="text" name="title" value="@video.Title" required maxlength="50" />
+                     </div>   
+
+                    <div class="inputBox">
+                        <label for="creation_date">Date de creation</label>
+
+                        @if (video.CreationDate == default)
+                        {
+                            <input class="inputFormText" type="date" name="creation_date" value="@now.ToString("yyyy-MM-dd")" required />
+                        }
+                        else
+                        {
+                            <input class="inputFormText" type="date" name="creation_date" value="@video.CreationDate.ToString("yyyy-MM-dd")" required />
+                        }
+                    </div>
+
+                    <div class="inputBox">
+                        <label for="video">Video</label>
+                        <input type="file" accept="video/*" name="video" value="" required maxlength="150" />
+                    </div>
+                    
+                    <div class="formButtons">
+                        <button formnovalidate type="submit" name="btn_back">Retour</button>
+                        
+                        @if (video.Id == 0)
+                        {
+                            <button type="submit" name="btn_add">Ajouter</button>
+                        }
+                        else
+                        {
+                            <button type="submit" name="btn_modify">Modifier</button>
+                        }
+                    </div>
+                    
+
+                    <input type="hidden" name="video_id" value="@video.Id" />
+                    <input type="hidden" name="user_id" value="@video.User.Id" />
+                    <input type="hidden" name="old_file_path" value="@video.FilePath" />
+                </form>
+            </div>
+        </main>
+    }
+    else
+    {
+        <AccessDenied/>
+    }
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect x="0" y="8" width="64" height="48" rx="14" fill="#5C7E8F"></rect>
+
+  <!-- Play triangle (optically centered) -->
+  <path d="M26 18 L26 46 L46 32 Z" fill="#FFFFFF"></path>
+</svg>

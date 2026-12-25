@@ -1,0 +1,231 @@
+@font-face {
+    font-family: "Google Sans";
+    src: url("/fonts/google_sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Google Sans";
+    src: url("/fonts/google_sans/GoogleSans-Italic-VariableFont_GRAD,opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+body {
+    margin: 0px;
+    background-color: #D4DDE2;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Google Sans';
+}
+main {
+    margin: 70px 40px;
+    display: flex;
+    gap: 70px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+header {
+    background-color: #5C7E8F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+#mainLogo {
+    height: 90px;
+}
+.loginBox {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.connectedBox {
+    display: flex;
+    gap: 50px;
+}
+.rightBox {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+.miniLoginBox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.bigUserBox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+.userBox {
+    display: flex;
+    gap: 10px;
+}
+.labelLogin, .headerUserName, .headerEmail {
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    gap: 10px;
+}
+.inputLogin {
+    padding: 6px 8px;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+    font-family: 'Google Sans';
+    width: 200px;
+}
+.inputPassword {
+    font-family: sans-serif;
+}
+.loginButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 140px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+    .loginButton:hover {
+        background-color: #A2A2A2;
+        transform: translateY(-2px);
+    }
+.registerButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 140px;
+    height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #D4DDE2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+    .registerButton:hover {
+        background-color: #A2A2A2;
+        transform: translateY(-2px);
+    }
+a {
+    color: black;
+    text-decoration: none;
+}
+.miniIconHeader {
+    filter: brightness(0) invert(1);
+    width: 30px;
+}
+.headerText {
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.infoBox > img {
+    width: 30px;
+}
+.bigAccessDeniedBox {
+    display: flex;
+    width: 300px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    padding: 60px;
+    gap: 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.accessDeniedBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 20px;
+}
+.accessButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0px;
+    width: 140px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #D4DDE2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+.accessButton:hover {
+    background-color: #A2A2A2;
+    transform: translateY(-2px);
+}
+
+
+@media (max-width: 1200px){
+    header {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+    }
+    #mainLogo {
+        
+    }
+    .miniLoginBox {
+        flex-direction: column;
+    }
+    .rightBox {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .connectForm {
+        flex-direction: column;
+    }
+    .headerText {
+        max-width: 130px;
+    }
+}
+@media (max-width:800px) {
+    .connectedBox {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+    }
+}
+
+/* https://www.figma.com/resource-library/website-color-schemes/#color-scheme-32-frosted-aura #32 */

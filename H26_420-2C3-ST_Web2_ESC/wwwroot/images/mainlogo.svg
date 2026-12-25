@@ -1,0 +1,12 @@
+<svg viewBox="0 0 205 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Play button -->
+  <rect x="7" y="10" width="60" height="40" rx="12" fill="#FFFFFF"></rect>
+
+  <!-- Triangle -->
+  <path d="M32 20 L32 40 L50 30 Z" fill="#5C7E8F"></path>
+
+  <!-- Text -->
+  <text x="82" y="31" font-family="Google Sans, Product Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" dominant-baseline="middle">
+    ToiTuyau
+  </text>
+</svg>

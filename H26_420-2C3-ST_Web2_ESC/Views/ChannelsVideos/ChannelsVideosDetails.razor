@@ -1,0 +1,66 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models
+@using H26_420_2C3_ST_Web2_ESC.Views.AccessDenied
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public List<Video> videos { get; set; }
+    [Parameter] public User user { get; set; }
+    [Parameter] public Channel channel { get; set; }
+    [Parameter] public ChannelVideo channelVideo { get; set; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToiTuyau</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/form.css">
+</head>
+<body>
+    <LoginHeader />
+    @if (HttpContextAccessor.HttpContext.Session.GetInt32("user_id") == user.Id)
+    {
+        <main>
+            <div class="formMegaBox">
+                <form class="formBox" method="post" action="/channels/manage/edit">
+                    
+                    <div class="inputBox">
+                        <label for="video">Video</label>
+                        <select class="inputFormText inputFormSelect" name="video_id" required>
+                            @for (int i = 0; i < videos.Count; i++)
+                            {
+                                <option value="@videos[i].Id">@videos[i].Title</option>
+                            }
+                        </select>
+                    </div>           
+                    
+                    <div class="formButtons">
+                        <button formnovalidate type="submit" name="btn_back">Retour</button>
+                        
+                        @if (channelVideo.Id == 0)
+                        {
+                            <button type="submit" name="btn_add">Ajouter</button>
+                        }
+                        else
+                        {
+                            <button type="submit" name="btn_modify">Modifier</button>
+                        }
+                    </div>
+                    
+                    <input type="hidden" name="channel_id" value="@channel.Id" />
+                    <input type="hidden" name="user_id" value="@channel.User.Id" />
+                    <input type="hidden" name="channel_video_id" value="@channelVideo.Id" />
+                </form>
+            </div>
+        </main>
+    }
+    else
+    {
+        <AccessDenied />
+    }
+</body>
+</html>

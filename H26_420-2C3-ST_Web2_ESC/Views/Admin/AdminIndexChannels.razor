@@ -1,0 +1,81 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models;
+@using H26_420_2C3_ST_Web2_ESC.Views.AccessDenied
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public List<Channel> channels { get; set; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToiTuyau</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/list.css">
+</head>
+<body>
+    <LoginHeader />
+
+    @if (@HttpContextAccessor.HttpContext.Session.GetString("role") == Role.Admin.ToString())
+    {
+        <main>
+            <div class="listMegaBox">
+                <h1>Administration</h1>
+                <h2>Liste de toutes les chaines</h2>
+                
+                @for (int i = 0; i < channels.Count; i++)
+                {
+                    <form class="listBox listBoxAdminChannels" method="post" action="/admin/channels">
+                        
+                        <div class="infoBox">
+                            <img src="/svg_icons/channel.svg" alt="Icone pour chaine" />
+                            <span class="infoTextAdminChannels">@channels[i].Name</span>
+                        </div>
+                                
+                        <div class="infoBox">
+                            @if (channels[i].IsVisible)
+                            {
+                                <img src="/svg_icons/channel-visible.svg" alt="Icone pour chaine visible" />
+                                <span class="infoTextAdminChannels">Visible</span>
+                            }
+                            else
+                            {
+                                <img src="/svg_icons/channel-hidden.svg" alt="Icone pour chaine invisible" />
+                                <span class="infoTextAdminChannels">Non visible</span>
+                            }
+
+                        </div>
+
+                        <div class="infoBox">
+                            <img src="/svg_icons/author.svg" alt="Icone pour auteur de la chaine" />
+                            <span class="infoTextAdminChannels">@channels[i].User.FirstName @channels[i].User.LastName</span>
+                        </div>
+                        
+                        <button class="editButton" type="submit" name="btn_manage_videos">Gêrer les vidéos</button>
+                        
+                        <div class="editBox">
+                            <button class="editButton" type="submit" name="btn_delete">Supprimer</button>
+                        </div>
+                        
+                        
+                        <input type="hidden" name="channel_id" value="@channels[i].Id" />
+                        <input type="hidden" name="user_id" value="@channels[i].User.Id"/>
+                    </form>
+                }
+            </div>
+
+            <form class="buttonBox" action="/admin/channels" method="post">
+                <button class="editButton backButton" type="submit" name="btn_back">Retour</button>
+            </form>
+        </main>
+    }
+    else
+    {
+        <AccessDenied />
+    }
+</body>
+</html>

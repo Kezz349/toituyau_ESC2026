@@ -1,0 +1,80 @@
+﻿.formMegaBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+}
+.formBox {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    width: 320px;
+    padding: 25px;
+    gap: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.inputBox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.inputFormText {
+    padding: 6px 8px;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+    font-family: 'Google Sans';
+    width: 200px;
+}
+.inputFormSelect {
+    background-color: #5C7E8F;
+    color: #FFFFFF;
+}
+.inputFormPassword {
+    font-family: sans-serif;
+}
+.inputFormCheckbox {
+    height: 24px;
+    width: 24px;
+    margin: 0;
+}
+.formButtons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.formButtons button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 140px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #D4DDE2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+.formButtons button:hover {
+    background-color: #A2A2A2;
+    transform: translateY(-2px);
+}
+.formBox > h2 {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+

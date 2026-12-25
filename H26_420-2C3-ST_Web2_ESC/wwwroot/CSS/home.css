@@ -1,0 +1,150 @@
+.adminBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    padding: 60px;
+    gap: 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.adminBox > h1 {
+    margin-top: 0px;
+    margin-bottom: 40px;
+}
+.adminButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 250px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #D4DDE2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+.adminButton:hover {
+    background-color: #A2A2A2;
+    transform: translateY(-2px);
+}
+.manageForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    width: 100%;
+}
+.manageMegaBox {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.manageButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 250px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+.manageButton:hover {
+    background-color: #A2A2A2;
+    transform: translateY(-2px);
+}
+.manageBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #5C7E8F;
+    padding: 30px;
+    border-radius: 20px;
+    gap: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #A2A2A2;
+}
+.manageBox h3 {
+    margin: 0px;
+    color: #FFFFFF;
+}
+.manageMiniBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.videoMegaBox {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    
+}
+.videoBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    width: 430px;
+    background-color: #FFFFFF;
+    padding: 40px 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.infoBox {
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.videosText {
+    font-size: 22px;
+    max-width: 350px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.connectToSeeMoreBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 12px;
+    width: 500px;
+    background-color: #5C7E8F;
+    border-radius: 200px;
+    color: #FFFFFF;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.connectToSeeMoreBox > h2 {
+    margin: 0;
+}
+
+
+
+
+
+

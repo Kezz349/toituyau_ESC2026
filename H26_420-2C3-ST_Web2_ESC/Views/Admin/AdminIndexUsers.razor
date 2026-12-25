@@ -1,0 +1,80 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models;
+@using H26_420_2C3_ST_Web2_ESC.Views.AccessDenied
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public List<User> users { get; set; }
+    }
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ToiTuyau</title>
+        <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/CSS/style.css">
+        <link rel="stylesheet" href="/CSS/list.css">
+    </head>
+    <body>
+        <LoginHeader />
+
+        @if (@HttpContextAccessor.HttpContext.Session.GetString("role") == Role.Admin.ToString())
+        {
+        <main>
+            <div class="listMegaBox">
+                <h1>Administration</h1>
+                <h2>Liste de tout les utilisateurs</h2>
+                
+                @for (int i = 0; i < users.Count; i++)
+                {
+                    <form class="listBox listBoxAdminUsers" method="post" action="/admin/users">
+
+                        <div class="infoBox">
+                            <img src="/svg_icons/author.svg" alt="Icone de l'auteur" />
+                            <span class="infoTextAdminUsers">@users[i].FirstName @users[i].LastName</span>
+                        </div>
+
+                        <div class="infoBox">
+                            <img src="/svg_icons/email.svg" alt="Icone de courriel" />
+                            <span class="infoTextAdminUsers">@users[i].Email</span>
+                        </div>
+
+                        @if (users[i].Role == Role.Admin)
+                        {
+                            <div class="infoBox">
+                                <img src="/svg_icons/role-administrator.svg" alt="Icone d'un administrateur" />
+                                <span class="infoTextAdminUsers">Administrateur</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="infoBox">
+                                <img src="/svg_icons/role-user.svg" alt="Icone d'un utilisateur" />
+                                <span class="infoTextAdminUsers">Utilisateur</span>
+                            </div>
+                        }
+
+                        <div class="editBox">
+                            <button class="editButton" type="submit" name="btn_modify">Modifier</button>
+                            <button class="editButton" type="submit" name="btn_delete">Supprimer</button>
+                        </div>
+                        
+
+                        <input type="hidden" name="user_id" value="@users[i].Id" />
+                    </form>
+                }
+            </div>
+
+            <form class="buttonBox" action="/admin/users" method="post">
+                <button class="editButton backButton" type="submit" name="btn_back">Retour</button>
+            </form>
+        </main>
+        }
+        else
+        {
+            <AccessDenied />
+        }
+    </body>
+</html>

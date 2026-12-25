@@ -1,0 +1,174 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models;
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public List<ChannelVideo> channelsVideos { get; set; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToiTuyau</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/home.css">
+</head>
+<body>
+    <LoginHeader/>
+
+    <main>
+        <form class="manageForm" method="post" action="/home">
+            @if (@HttpContextAccessor.HttpContext.Session.GetString("role") == Role.Admin.ToString())
+            {
+                <div class="adminBox">
+                    <h1>Administration</h1>
+                    
+                    <button class="adminButton" type="submit" name="btn_admin_users">Gestion des utilisateurs</button><br />
+                    <button class="adminButton" type="submit" name="btn_admin_channels">Gestion des chaines</button><br />
+                    <button class="adminButton" type="submit" name="btn_admin_videos">Gestion des vidéos</button>
+                </div>
+            }
+            else if (@HttpContextAccessor.HttpContext.Session.GetString("role") == Role.User.ToString())
+            {
+                <div class="manageMegaBox">
+                    <div class="manageBox">
+                        <div class="manageMiniBox">
+                            <img class="miniIconHeader" src="/svg_icons/channel.svg" alt="Icone chaines" />
+                            <h3>Chaines</h3>
+                        </div>
+                        
+                        <button class="manageButton" name="channels" id="channels" type="submit">Gêrer vos chaines</button>
+                    </div>
+                    <div class="manageBox">
+                        <div class="manageMiniBox">
+                            <img class="miniIconHeader" src="/svg_icons/videos.svg" alt="Icone videos" />
+                            <h3>Vidéos</h3>
+                        </div>
+                        
+                        <button class="manageButton" name="videos" id="videos" type="submit">Gêrer vos vidéos</button>
+                    </div>
+                </div>
+            
+                <div class="videoMegaBox">
+                    @for (int i = 0; i < channelsVideos.Count; i++)
+                    {
+                        <div class="videoBox">
+                            <div class="infoBox">
+                                <img class="miniIcon" src="/svg_icons/channel.svg" alt="Image de chaine"/>
+                                <span class="videosText">@channelsVideos[i].Channel.Name</span>
+                            </div>
+                                
+                            <div class="infoBox">
+                                <img class="miniIcon" src="/svg_icons/video-title.svg" alt="Image de titre" />
+                                <span class="videosText">@channelsVideos[i].Video.Title</span>
+                            </div>
+
+                            <video width="380" height="280" controls>
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/mp4" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/webm" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/3gpp" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/m4v" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/mpeg" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/ogg" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/quicktime" />
+                                <source src="@channelsVideos[i].Video.FilePath" type="video/x-ms-wmv" />
+                            </video>
+
+                            <div class="infoBox">
+                                <img class="miniIcon" src="/svg_icons/author.svg" alt="Image d'auteur" />
+                                <span class="videosText">@channelsVideos[i].User.FirstName @channelsVideos[i].User.LastName</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            
+            else
+            {
+                if (channelsVideos.Count <= 6)
+                {
+                    <div class="videoMegaBox">
+                        @for (int i = 0; i < channelsVideos.Count; i++)
+                        {
+                            <div class="videoBox">
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/channel.svg" alt="Image de chaine" />
+                                    <span class="videosText">@channelsVideos[i].Channel.Name</span>
+                                </div>
+                                
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/video-title.svg" alt="Image de titre" />
+                                    <span class="videosText">@channelsVideos[i].Video.Title</span>
+                                </div>
+
+                                <video width="380" height="280" controls>
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/mp4" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/webm" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/3gpp" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/m4v" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/mpeg" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/ogg" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/quicktime" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/x-ms-wmv" />
+                                </video>
+
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/author.svg" alt="Image d'auteur" />
+                                    <span class="videosText">@channelsVideos[i].User.FirstName @channelsVideos[i].User.LastName</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                else
+                {
+                    <div class="videoMegaBox">
+                        @for (int i = 0; i < 6; i++)
+                        {
+                            <div class="videoBox">
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/channel.svg" alt="Image de chaine" />
+                                    <span class="videosText">@channelsVideos[i].Channel.Name</span>
+                                </div>
+                                
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/video-title.svg" alt="Image de titre" />
+                                    <span class="videosText">@channelsVideos[i].Video.Title</span>
+                                </div>
+
+                                <video width="380" height="280" controls>
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/mp4" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/webm" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/3gpp" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/m4v" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/mpeg" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/ogg" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/quicktime" />
+                                    <source src="@channelsVideos[i].Video.FilePath" type="video/x-ms-wmv" />
+                                </video>
+
+                                <div class="infoBox">
+                                    <img class="miniIcon" src="/svg_icons/author.svg" alt="Image d'auteur" />
+                                    <span class="videosText">@channelsVideos[i].User.FirstName @channelsVideos[i].User.LastName</span>
+                                </div>
+                            </div>   
+                        }
+                    </div>
+                }
+            }
+        </form>
+        
+        @if (@HttpContextAccessor.HttpContext.Session.GetInt32("active") != 1)
+        {
+            <div class="connectToSeeMoreBox">
+                <h2>Connectez-vous pour voir plus de vidéos</h2>
+            </div>
+        }
+
+    </main>
+</body>
+</html>

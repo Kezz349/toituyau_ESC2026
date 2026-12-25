@@ -1,0 +1,59 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<header>
+    <img id="mainLogo" src="/images/mainlogo.svg" alt="ToiTuyau Logo">
+    
+    @if (@HttpContextAccessor.HttpContext.Session.GetInt32("active") == 1)
+    {
+        <div class="loginBox">
+            <form class="connectForm" id="login" action="/disconnect" method="post">
+                <div class="connectedBox">
+                    <div class="headerUserName">
+                        <img class="miniIconHeader" src="/svg_icons/author.svg" alt="Icone pour nom" />
+                        <span class="headerText">@HttpContextAccessor.HttpContext.Session.GetString("first_name")</span>
+                    </div>
+                    
+                    <div class="headerEmail">
+                        <img class="miniIconHeader" src="/svg_icons/email.svg" alt="Icone pour email" />
+                        <span class="headerText">@HttpContextAccessor.HttpContext.Session.GetString("email")</span>
+                    </div>
+
+                    <button class="loginButton" type="submit" name="btn_disconnect" id="btn_disconnect">Deconnexion</button>
+                </div>
+            </form>
+        </div>
+
+    }
+    else
+    {
+        <div class="loginBox">
+            <form id="login" action="/connect" method="post">
+                <div class="rightBox">
+                    
+                    <div class="miniLoginBox">
+                        <div class="bigUserBox">
+                            <div class="userBox">
+                                <label class="labelLogin" for="first_name">Prénom</label>
+                                <input class="inputLogin" type="text" id="first_name" name="first_name" required>
+                            </div>
+                            <div class="userBox">
+                                <label class="labelLogin" for="password">Mot de passe</label>
+                                <input class="inputLogin inputPassword" type="password" id="password" name="password" required>
+                            </div>
+                        </div>
+                        
+                        <button class="loginButton" type="submit" name="btn_connect" id="btn_connect">Connexion</button>
+                    </div>
+                    
+                    <button class="registerButton" type="submit" name="btn_register" id="btn_register"><a href="/register">Inscription</a></button>
+                    
+                </div>
+            </form>
+        </div>
+    }
+</header>
+
+
+
+

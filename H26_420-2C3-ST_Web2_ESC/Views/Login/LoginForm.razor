@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrire utilisateur</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/form.css">
+</head>
+<body>
+    <main>
+        <div class="formMegaBox">
+            <form class="formBox" id="register_form" method="post" action="register">
+                <h2>Inscription</h2>
+
+                <div class="inputBox">
+                    <label for="first_name">Nom</label>
+                    <input class="inputFormText" type="text" id="first_name" name="first_name" maxlength="50" required>
+                </div>
+
+                <div class="inputBox">
+                    <label for="last_name">Nom de famille</label>
+                    <input class="inputFormText" type="text" id="last_name" name="last_name" maxlength="50" required>
+                </div>
+
+                <div class="inputBox">
+                    <label for="email">Courriel</label>
+                    <input class="inputFormText" type="email" id="email" name="email" maxlength="50" required>
+                </div>
+
+                <div class="inputBox">
+                    <label for="password">Mot de passe</label>
+                    <input class="inputFormText inputFormPassword" type="password" id="password" maxlength="100" name="password" required>
+                </div>
+
+                <div class="inputBox">
+                    <label for="role">Rôle</label>
+                    <select class="inputFormText inputFormSelect" name="role" id="role" required>
+                        <option value="0">Utilisateur</option>
+                        <option value="1">Administrateur</option>
+                    </select>
+                </div>
+
+                <div class="formButtons">
+                    <button type="submit" formnovalidate id="btn_back" name="btn_back">Retour</button>
+                    <button type="submit" id="btn_register" name="btn_register">S'inscrire</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+</body>
+</html>

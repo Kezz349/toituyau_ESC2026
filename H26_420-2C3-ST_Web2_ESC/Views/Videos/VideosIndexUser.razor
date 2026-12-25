@@ -1,0 +1,90 @@
+﻿@using H26_420_2C3_ST_Web2_ESC.Models;
+@using H26_420_2C3_ST_Web2_ESC.Views.AccessDenied
+@using H26_420_2C3_ST_Web2_ESC.Views.Login
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@code {
+    [Parameter] public User user { get; set; }
+    [Parameter] public List<Models.Video> videos { get; set; }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToiTuyau</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/list.css">
+</head>
+<body>
+    <LoginHeader/>
+
+    @if (HttpContextAccessor.HttpContext.Session.GetInt32("user_id") == user.Id)
+    {
+        <main>
+            <div class="listMegaBox">
+                <h1>Liste des vidéos non publiés de @user.FirstName @user.LastName</h1>
+
+                @for (int i = 0; i < videos.Count; i++)
+                {
+                    <form class="listBox listBoxVideos" method="post" action="/videos">
+                        <div class="infoBox">
+                            <img src="/svg_icons/video-title.svg" alt="Icone pour titre de la video"/>
+                            <span class="infoTextVideos">@videos[i].Title</span>
+                        </div>
+                                
+                        <div class="infoBox">
+                            <img src="/svg_icons/creation-date.svg" alt="Icone pour date de creation" />
+                            <span class="infoTextVideos">@videos[i].CreationDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+
+                        <div class="infoBox">
+                            <img src="/svg_icons/release-date.svg" alt="Icone pour date de publication" />
+                            <span class="infoTextVideos">@videos[i].ReleaseDate.ToString("yyyy-MM-dd")</span>
+                        </div>
+                        <div class="videoBox">
+                            <video controls>
+                                <source src="@videos[i].FilePath" type="video/mp4" />
+                                <source src="@videos[i].FilePath" type="video/webm" />
+                                <source src="@videos[i].FilePath" type="video/3gpp" />
+                                <source src="@videos[i].FilePath" type="video/m4v" />
+                                <source src="@videos[i].FilePath" type="video/mpeg" />
+                                <source src="@videos[i].FilePath" type="video/ogg" />
+                                <source src="@videos[i].FilePath" type="video/quicktime" />
+                                <source src="@videos[i].FilePath" type="video/x-ms-wmv" />
+                            </video>
+                        </div>
+                        
+                        
+                        <div class="editBox">
+                            <button class="editButton" type="submit" name="btn_modify">Modifier</button>
+                            <button class="editButton" type="submit" name="btn_delete">Supprimer</button>
+                        </div>
+                        
+                        <input type="hidden" name="video_id" value="@videos[i].Id" />
+                        <input type="hidden" name="user_id" value="@user.Id" />
+                    </form>
+
+
+                }
+            </div>
+
+            <form class="buttonBox" action="/videos" method="post">
+                
+                <button class="editButton backButton" type="submit" name="btn_back">Retour</button>
+
+                <button class="editButton addButton" type="submit" name="btn_add">Ajouter</button>
+
+                <input type="hidden" name="user_id" value="@user.Id" />
+            </form>
+        </main>
+    }
+    else
+    {
+        <AccessDenied/>
+    }
+</body>
+</html>
+

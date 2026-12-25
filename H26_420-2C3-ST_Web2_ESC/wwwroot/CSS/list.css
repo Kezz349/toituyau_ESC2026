@@ -1,0 +1,142 @@
+﻿.listMegaBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+.listBox {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 20px;
+    gap: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.listBoxVideos, .listBoxAdminVideos {
+    width: 1000px;
+}
+.infoBox, .editBox, .videoBox {
+    display: flex;
+    flex: 15%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    gap: 25px;
+}
+.editBox {
+    gap: 20px;
+}
+.editButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    width: 140px;
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    background-color: #D4DDE2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Google Sans';
+}
+.editButton:hover {
+    background-color: #A2A2A2;
+    transform: translateY(-2px);
+}
+video {
+    width: 200px;
+    height: 140px;
+}
+.infoTextVideos {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.infoTextChannels, .infoTextChannelsVideos, .infoTextAdminUsers, .infoTextAdminChannels, .infoTextAdminVideos {
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.buttonBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 150px;
+}
+.listBoxChannels, .listBoxChannelsVideos, .listBoxAdminUsers {
+    width: 800px;
+}
+.listBoxAdminChannels {
+    width: 1000px;
+}
+.addButton, .backButton {
+    background: #FFFFFF;
+}
+.listMegaBox > h1, h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    margin-top: 0px;
+    text-align: center;
+    
+}
+
+@media (max-width: 1200px) {
+    .listBoxVideos, listBoxAdminVideos {
+        flex-direction: column;
+        gap: 30px;
+        width: 350px;
+    }
+    .listBoxVideos > .infoBox, .editBox, .videoBox {
+        gap: 12px;
+    }
+    .listBoxAdminVideos > .infoBox, .editBox, .videoBox {
+        gap: 12px;
+    }
+    .infoTextVideos, .infoTextAdminVideos {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .infoBox, .editBox, .videoBox {
+        gap: 12px;
+    }
+    .listBoxChannels, .listBoxChannelsVideos, .listBoxAdminUsers, .listBoxAdminChannels {
+        flex-direction: column;
+        gap: 30px;
+        width: 350px;
+    }
+    .infoTextChannel, .infoTextChannelsVideos, .infoTextAdminUsers, .infoTextAdminChannels {
+        max-width: 250px;
+    }
+    
+}
+
+@media (max-width: 1150px) {
+    .listBoxAdminChannels {
+        flex-direction: column;
+        gap: 30px;
+        width: 350px;
+    }
+    .infoTextAdminChannels {
+        max-width: 250px;
+    }
+    .listBoxAdminChannels > .infoBox, .editBox, .videoBox {
+        gap: 12px;
+    }
+}
+
